@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "movie-booking-system"
 version = "1.0.0"
-description = "Movie Ticket Booking System - CSCN73010 Assignment 4"
+description = "Movie Ticket Booking System - CSCN73010"
 readme = "README.md"
 requires-python = ">=3.9"
 

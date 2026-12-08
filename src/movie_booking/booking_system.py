@@ -1,12 +1,20 @@
-class BookingSystem:
-    def book_ticket(self,customer,movie,tickets):
+"""Booking system applying the business rules."""
+
+
+class BookingSystem:  # pylint: disable=too-few-public-methods
+    """Validates and processes ticket bookings."""
+
+    def book_ticket(self, customer, movie, tickets):
+        """Book tickets for a customer and return a result dictionary."""
         if customer.age < 13:
-            return {'success':False,'message':'Customer does not meet age requirement'}
+            return {'success': False,
+                    'message': 'Customer does not meet age requirement'}
         if tickets <= 0:
-            return {'success':False,'message':'Invalid ticket quantity'}
+            return {'success': False, 'message': 'Invalid ticket quantity'}
         if movie.available_seats == 0:
-            return {'success':False,'message':'Movie sold out'}
+            return {'success': False, 'message': 'Movie sold out'}
         if movie.available_seats < tickets:
-            return {'success':False,'message':'Not enough seats available'}
+            return {'success': False, 'message': 'Not enough seats available'}
         movie.available_seats -= tickets
-        return {'success':True,'message':'Booking successful','tickets':tickets}
+        return {'success': True, 'message': 'Booking successful',
+                'tickets': tickets}
